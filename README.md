@@ -82,3 +82,9 @@ python evaluate.py --output reports/botsort_mot.json mot --prediction results/bo
 - 跟踪不是身份识别，跨视频、离开画面很久再回来不会保证同一 ID。
 - 脚本未训练检测器，未实现姿态估计、自动判断所有错误或 HOTA。完整 HOTA 评测可后续接入官方 TrackEval。
 - 运行后的真实数值才可写入简历，示例命令不代表已取得实验成绩。
+
+## 三阶段路线
+
+1. **建立跟踪基线。** 从 `videos/4.mp4` 开始，先检查框、漏检、短轨迹及剪切前后的 ID，再扩大到其余视频。详见 [跟踪](docs/01_tracking.md)。
+2. **生成网球事件。** 用近端发球线验证前压和回撤，用 ROI 验证进出和停留。记录线端点方向、脚点口径、边界防抖与剪切处理。详见 [事件分析](docs/02_analytics.md)。
+3. **计算并解释指标。** 使用 `examples/events_gt.csv` 和 `examples/mot_gt.txt`，保持人员和帧范围一致。MOT 真值已按镜头重新编号，之前的 JSON 和表格对应历史口径，需要重跑才能比较新结果。详见 [评估及实验记录](docs/03_evaluation.md)。
